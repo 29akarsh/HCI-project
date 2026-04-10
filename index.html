@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakeMyTrip Clone | Travel Booking</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-plane-departure me-2 text-warning fs-3"></i>
+                <span class="fs-4 fw-bold">Wanderlust<span class="text-warning">Trips</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item d-flex flex-column align-items-center px-3 active-nav">
+                        <i class="fa-solid fa-plane fs-5 mb-1"></i>
+                        <a class="nav-link p-0 fw-semibold" href="#">Flights</a>
+                    </li>
+                    <li class="nav-item d-flex flex-column align-items-center px-3">
+                        <i class="fa-solid fa-hotel fs-5 mb-1"></i>
+                        <a class="nav-link p-0 fw-semibold" href="#">Hotels</a>
+                    </li>
+                    <li class="nav-item d-flex flex-column align-items-center px-3">
+                        <i class="fa-solid fa-house-chimney fs-5 mb-1"></i>
+                        <a class="nav-link p-0 fw-semibold" href="#">Homestays</a>
+                    </li>
+                    <li class="nav-item d-flex flex-column align-items-center px-3">
+                        <i class="fa-solid fa-train fs-5 mb-1"></i>
+                        <a class="nav-link p-0 fw-semibold" href="#">Trains</a>
+                    </li>
+                    <li class="nav-item d-flex flex-column align-items-center px-3">
+                        <i class="fa-solid fa-umbrella-beach fs-5 mb-1"></i>
+                        <a class="nav-link p-0 fw-semibold" href="#">Holidays</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#" class="text-white text-decoration-none me-4 fw-semibold p-2 offers-link">
+                        <i class="fa-solid fa-percent text-warning me-1"></i>Offers
+                    </a>
+                    <button class="btn btn-outline-light rounded-pill px-4 fw-bold login-btn">Login / Signup</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container h-100 d-flex flex-column justify-content-center align-items-center position-relative z-1 pt-5">
+            <h1 class="text-white fw-bold mb-4 display-4 text-center hero-title">Explore the World with Us</h1>
+            
+            <!-- Search Box -->
+            <div class="card search-box shadow-lg border-0 w-100 p-4">
+                <ul class="nav nav-pills mb-3 justify-content-center border-bottom pb-3" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link search-tab active rounded-pill px-4 me-2" data-bs-toggle="pill" type="button">One Way</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link search-tab rounded-pill px-4" data-bs-toggle="pill" type="button">Round Trip</button>
+                    </li>
+                </ul>
+                
+                <form id="searchForm">
+                    <div class="row g-0 border rounded-3 overflow-hidden shadow-sm align-items-center">
+                        <div class="col-md-3 border-end">
+                            <div class="p-3 bg-white search-col">
+                                <label for="fromInput" class="text-muted mb-1 small fw-semibold"><i class="fa-solid fa-location-dot me-2"></i>FROM</label>
+                                <input type="text" class="form-control border-0 p-0 fw-bold fs-4 bg-transparent shadow-none" id="fromInput" value="Delhi">
+                            </div>
+                        </div>
+                        <div class="col-md-3 border-end">
+                            <div class="p-3 bg-white search-col">
+                                <label for="toInput" class="text-muted mb-1 small fw-semibold"><i class="fa-solid fa-location-dot me-2"></i>TO</label>
+                                <input type="text" class="form-control border-0 p-0 fw-bold fs-4 bg-transparent shadow-none" id="toInput" value="Goa">
+                            </div>
+                        </div>
+                        <div class="col-md-2 border-end">
+                            <div class="p-3 bg-white search-col">
+                                <label for="departDate" class="text-muted mb-1 small fw-semibold"><i class="fa-regular fa-calendar-days me-2"></i>DEPARTURE</label>
+                                <input type="date" class="form-control border-0 p-0 fw-bold fs-5 bg-transparent shadow-none" id="departDate" required>
+                            </div>
+                        </div>
+                        <div class="col-md-2 border-end">
+                            <div class="p-3 bg-white search-col">
+                                <label for="returnDate" class="text-muted mb-1 small fw-semibold"><i class="fa-regular fa-calendar-days me-2"></i>RETURN</label>
+                                <input type="date" class="form-control border-0 p-0 fw-bold fs-5 bg-transparent shadow-none" id="returnDate">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="p-3 bg-white search-col">
+                                <label for="travellers" class="text-muted mb-1 small fw-semibold"><i class="fa-solid fa-user me-2"></i>TRAVELLERS</label>
+                                <input type="number" class="form-control border-0 p-0 fw-bold fs-4 bg-transparent shadow-none" id="travellers" value="1" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center search-btn-container">
+                        <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill px-5 py-3 fw-bold fs-4 shadow-lg search-submit-btn">
+                            SEARCH Flight
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Popular Destinations Section -->
+    <section class="container my-5 pt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold section-title">Popular Destinations in India</h2>
+            <a href="#" class="text-decoration-none fw-semibold">View All</a>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="card destination-card shadow-sm border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="assets/dest_goa_1775768081098.png" class="card-img-top" alt="Goa">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <h3 class="text-white fw-bold m-0 p-2 text-shadow">Goa</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small mb-2"><i class="fa-solid fa-star text-warning"></i> 4.5 Top Rated</p>
+                        <p class="card-text">Sandy beaches, rich Portuguese history, and vibrant nightlife.</p>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill book-btn" data-dest="Goa">Explore Packages</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="card destination-card shadow-sm border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="assets/dest_manali_1775768113519.png" class="card-img-top" alt="Manali">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <h3 class="text-white fw-bold m-0 p-2 text-shadow">Manali</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small mb-2"><i class="fa-solid fa-star text-warning"></i> 4.8 Top Rated</p>
+                        <p class="card-text">Snow-capped peaks, lush valleys, and adventure sports.</p>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill book-btn" data-dest="Manali">Explore Packages</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="card destination-card shadow-sm border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="assets/dest_kerala_1775768152695.png" class="card-img-top" alt="Kerala">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <h3 class="text-white fw-bold m-0 p-2 text-shadow">Kerala</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small mb-2"><i class="fa-solid fa-star text-warning"></i> 4.7 Top Rated</p>
+                        <p class="card-text">Tranquil backwaters, tea gardens, and rich culture.</p>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill book-btn" data-dest="Kerala">Explore Packages</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Hotels Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <h2 class="fw-bold section-title mb-4">Handpicked Premium Hotels</h2>
+            <div class="row g-4">
+                <!-- Hotel 1 -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm hotel-card h-100 d-flex flex-row overflow-hidden">
+                        <div class="w-50 bg-secondary" style="background: url('assets/hero_bg_1775767900146.png') center/cover;"></div>
+                        <div class="card-body w-50 p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h4 class="fw-bold mb-1">Taj Resort & Spa</h4>
+                                    <span class="badge bg-success">5 Star</span>
+                                </div>
+                                <p class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i> Goa, Candolim</p>
+                                <ul class="list-unstyled small text-muted">
+                                    <li><i class="fa-solid fa-check text-success me-2"></i>Free Breakfast</li>
+                                    <li><i class="fa-solid fa-check text-success me-2"></i>Pool & Spa Access</li>
+                                </ul>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                                <div>
+                                    <span class="fs-4 fw-bold text-dark">₹12,499</span>
+                                    <span class="text-muted small">/ night</span>
+                                </div>
+                                <button class="btn btn-success rounded-pill fw-semibold book-now-btn" data-hotel="Taj Resort & Spa">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 2 -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm hotel-card h-100 d-flex flex-row overflow-hidden">
+                        <div class="w-50 bg-secondary" style="background: url('assets/dest_manali_1775768113519.png') center/cover;"></div>
+                        <div class="card-body w-50 p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h4 class="fw-bold mb-1">The Himalayan</h4>
+                                    <span class="badge bg-success">4 Star</span>
+                                </div>
+                                <p class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i> Manali, Old Town</p>
+                                <ul class="list-unstyled small text-muted">
+                                    <li><i class="fa-solid fa-check text-success me-2"></i>Mountain View</li>
+                                    <li><i class="fa-solid fa-check text-success me-2"></i>Free WiFi</li>
+                                </ul>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                                <div>
+                                    <span class="fs-4 fw-bold text-dark">₹6,999</span>
+                                    <span class="text-muted small">/ night</span>
+                                </div>
+                                <button class="btn btn-success rounded-pill fw-semibold book-now-btn" data-hotel="The Himalayan">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4 mb-4">
+                    <h4 class="fw-bold mb-3"><i class="fa-solid fa-plane-departure text-warning me-2"></i>WanderlustTrips</h4>
+                    <p class="text-muted">Your trusted travel partner for making memories around the world. Secure bookings, best prices, excellent support.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="mb-3">Company</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="mb-3">Services</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Flight Booking</a></li>
+                        <li><a href="#">Hotel Deals</a></li>
+                        <li><a href="#">Holiday Packages</a></li>
+                        <li><a href="#">Train Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Subscribe to Newsletter</h5>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Email Address">
+                        <button class="btn btn-warning fw-bold" type="button">Subscribe</button>
+                    </div>
+                    <div class="d-flex gap-3 fs-4 mt-4">
+                        <a href="#" class="text-white"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-muted border-top border-secondary pt-3">
+                <p class="mb-0">&copy; 2026 WanderlustTrips. HCI Mini Project Clone. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title fw-bold" id="bookingModalLabel">Complete Your Booking</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-circle-check text-success display-1 mb-3 fade-in-up"></i>
+                        <h4 class="fw-bold" id="modalDestName">Selection Confirmed</h4>
+                        <p class="text-muted">Please fill in your details to proceed with the payment for this booking.</p>
+                    </div>
+                    <form id="checkoutForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="tel" class="form-control" required placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 fw-bold py-2 mt-2">Proceed to Pay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
